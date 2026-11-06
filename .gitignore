@@ -1,0 +1,10 @@
+# Temporary and local tool files
+.webmcp/
+*.log
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
+test_write.txt
+download_remaining.py
+assets/Screenshot_*.jpg
