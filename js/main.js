@@ -4,9 +4,25 @@
   const menuBtn = document.getElementById('mobileMenuBtn');
   const nav = document.getElementById('navLinks');
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('mobile-open');
+    const setMenuOpen = (open) => {
+      nav.classList.toggle('mobile-open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn.addEventListener('click', () => {
+      setMenuOpen(!nav.classList.contains('mobile-open'));
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('mobile-open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('mobile-open')) {
+        setMenuOpen(false);
+      }
     });
   }
 
