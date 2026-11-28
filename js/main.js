@@ -79,6 +79,90 @@
     });
   });
 
+  const makingProcesses = {
+    'Turmeric Powder': {
+      ingredients: '100% Pure Sun-Cured Turmeric Rhizomes (Zero artificial colors or fillers)',
+      steps: [
+        ['Rhizome Selection', 'Mature, high-curcumin turmeric fingers are handpicked and cleaned.'],
+        ['Natural Sun-Curing', 'Slowly sun-dried to lock in vibrant natural golden color and aroma.'],
+        ['Cool-Grind Milling', 'Milled at controlled temperatures to retain natural essential oils.'],
+        ['QR Traceable Packing', 'Hygienically sealed at Adavibudugur with batch & QR traceability.']
+      ]
+    },
+    'Coriander Powder': {
+      ingredients: '100% Pure Whole Coriander Seeds',
+      steps: [
+        ['Seed Cleaning', 'Bold, aromatic coriander seeds are de-stoned and graded cleanly.'],
+        ['Gentle Warm Roasting', 'Lightly roasted to awaken citrusy, nutty essential oils.'],
+        ['Precision Grinding', 'Milled to an even texture that thickens and balances gravies.'],
+        ['Aroma-Lock Sealing', 'Packed immediately in moisture-resistant pouches for lasting freshness.']
+      ]
+    },
+    'Cumin Powder': {
+      ingredients: '100% Pure Roasted Cumin (Jeera) Seeds',
+      steps: [
+        ['Harvest Grading', 'Oil-rich whole cumin seeds are cleaned and sorted for uniformity.'],
+        ['Slow Roasting', 'Controlled roasting develops deep, warm, earthy jeera character.'],
+        ['Fine Cool Milling', 'Ground gently so volatile aromatic oils stay intact.'],
+        ['Batch-Tested Packing', 'Sealed fresh with FSSAI quality verification and batch code.']
+      ]
+    },
+    'Garam Masala': {
+      ingredients: 'Cinnamon, Green Cardamom, Cloves, Black Pepper, Star Anise, Cumin & Coriander',
+      steps: [
+        ['Whole Spice Sourcing', 'Select aromatic whole spices sourced from premier spice belts.'],
+        ['Individual Dry Roasting', 'Each spice is roasted at its ideal temperature for balanced warmth.'],
+        ['Precision Blending', 'Blended and ground in calibrated ratios for consistent kitchen flavor.'],
+        ['Freshness Sealing', 'Sealed in aroma-locking packs with factory-stamped QR traceability.']
+      ]
+    },
+    'Chicken Masala': {
+      ingredients: 'Byadgi & Guntur Chillies, Coriander, Turmeric, Cumin, Cloves, Cinnamon & Bay Leaf',
+      steps: [
+        ['Dual-Origin Chilli Pairing', 'Byadgi for deep natural red color paired with Guntur for authentic heat.'],
+        ['Spice Roasting', 'Whole spices are slow-roasted to release full-bodied curry aroma.'],
+        ['Essential-Oil Milling', 'Ground uniformly so gravies cook evenly in home & HoReCa kitchens.'],
+        ['Quality-Certified Packing', 'Batch-checked and sealed at our Adavibudugur facility.']
+      ]
+    },
+    'Mutton Masala': {
+      ingredients: 'Byadgi & Guntur Chillies, Black Pepper, Cardamom, Cloves, Mace, Coriander & Cumin',
+      steps: [
+        ['Bold Spice Selection', 'Hearty whole spices chosen to complement slow-cooked meat gravies.'],
+        ['Deep Roast Profiling', 'Roasted carefully to build rich, lingering warmth without bitterness.'],
+        ['Balanced Grinding', 'Precision-milled for clean oil release during slow simmering.'],
+        ['Traceable Packaging', 'Hygienically packed with batch number and QR code.']
+      ]
+    },
+    'Sambar Powder': {
+      ingredients: 'Coriander, Red Chilli, Toor Dal, Fenugreek, Cumin, Turmeric & Curry Leaves',
+      steps: [
+        ['Lentil & Spice Sorting', 'Clean-sorted toor dal, fenugreek, curry leaves, and whole spices.'],
+        ['Traditional Roasting', 'Dry-roasted to bring out authentic South Indian tiffin-style aroma.'],
+        ['Even-Aroma Milling', 'Ground to blend smoothly into simmering dal without clumping.'],
+        ['Moisture-Protected Seal', 'Sealed fresh to preserve roasted aroma for up to 12 months.']
+      ]
+    },
+    'Biryani Masala': {
+      ingredients: 'Coriander, Cumin, Green Cardamom, Star Anise, Cinnamon, Cloves, Bay Leaf & Nutmeg',
+      steps: [
+        ['Royal Spice Selection', 'Fragrant whole spices selected for layered dum biryani aroma.'],
+        ['Controlled Low Roasting', 'Gently warmed to unlock delicate floral and woody spice notes.'],
+        ['Fine Aromatic Blending', 'Precision-milled to infuse basmati rice evenly from top to bottom.'],
+        ['Aroma-Locked Packing', 'Packed immediately with batch & QR traceability.']
+      ]
+    },
+    'Chaat Masala': {
+      ingredients: 'Black Salt, Dry Mango (Amchur), Cumin, Black Pepper, Coriander, Ginger & Mint',
+      steps: [
+        ['Tangy Ingredient Pairing', 'Sun-dried amchur paired with mineral-rich black salt and mint.'],
+        ['Cumin & Spice Roasting', 'Roasted cumin and peppercorn notes balanced for zesty punch.'],
+        ['Crisp Micro-Milling', 'Milled ultra-fine for effortless sprinkling on fruits, snacks & chaats.'],
+        ['Moisture-Proof Packing', 'Sealed tight to prevent caking and retain crisp tanginess.']
+      ]
+    }
+  };
+
   const modal = document.getElementById('productModal');
   const closeBtn = document.getElementById('modalCloseBtn');
   function closeModal() {
@@ -91,12 +175,22 @@
     el.addEventListener('click', () => {
       const card = el.closest('.product-card');
       if (!modal || !card) return;
+      const title = card.dataset.title;
+      const info = makingProcesses[title];
       document.getElementById('modalImg').src = card.dataset.img;
-      document.getElementById('modalImg').alt = card.dataset.title;
-      document.getElementById('modalTitle').textContent = card.dataset.title;
+      document.getElementById('modalImg').alt = title;
+      document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalCat').textContent = card.dataset.catLabel;
       document.getElementById('modalDesc').textContent = card.dataset.desc;
-      document.getElementById('modalInquiryBtn').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(card.dataset.title);
+      const ingEl = document.getElementById('modalIngredients');
+      if (ingEl && info) ingEl.innerHTML = '<strong>Key Ingredients:</strong> ' + info.ingredients;
+      const procEl = document.getElementById('modalProcess');
+      if (procEl && info) {
+        procEl.innerHTML = info.steps
+          .map((s, idx) => `<li class="process-step"><span class="step-badge">0${idx + 1}</span><div><strong>${s[0]}</strong><span>${s[1]}</span></div></li>`)
+          .join('');
+      }
+      document.getElementById('modalInquiryBtn').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(title);
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     });

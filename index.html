@@ -369,11 +369,20 @@
   <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
-      <img id="modalImg" class="modal-img" src="" alt="" />
-      <div class="product-meta"><span id="modalCat"></span></div>
-      <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.7rem; margin-bottom: 8px;"></h3>
-      <p id="modalDesc" style="color: var(--ink-muted); font-size: 0.93rem; margin-bottom: 18px;"></p>
-      <a id="modalInquiryBtn" href="request-sample-kit/index.html" class="btn btn-primary">Request Sample</a>
+      <div class="modal-grid">
+        <div>
+          <img id="modalImg" class="modal-img" src="" alt="" />
+        </div>
+        <div>
+          <div class="product-meta"><span id="modalCat"></span></div>
+          <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 6px;"></h3>
+          <p id="modalDesc" style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 12px;"></p>
+          <div id="modalIngredients" class="modal-ingredients"></div>
+          <div class="process-heading">How It Is Made &mdash; Sourya Craft Process</div>
+          <ol id="modalProcess" class="process-steps"></ol>
+          <a id="modalInquiryBtn" href="request-sample-kit/index.html" class="btn btn-primary">Request Sample</a>
+        </div>
+      </div>
     </div>
   </div>
 
