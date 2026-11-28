@@ -109,49 +109,53 @@ button, input, select, textarea { font-family: inherit; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 22px;
+  padding: 12px 24px;
   border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.88rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
   border: 1px solid transparent;
   transition: all 0.2s ease;
 }
-.btn-primary { background: var(--chilli); color: #fff; }
-.btn-primary:hover { background: var(--chilli-dark); }
+.btn-primary {
+  background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.34);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(185, 28, 28, 0.45); }
 .btn-glass {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   backdrop-filter: var(--blur);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(251, 191, 36, 0.75);
 }
-.btn-glass:hover { background: #fff; color: var(--ink); }
+.btn-glass:hover { background: #fbbf24; color: #1e1613; border-color: #fbbf24; }
 .btn-outline { background: transparent; border-color: var(--chilli); color: var(--chilli); }
 .btn-outline:hover { background: var(--chilli); color: #fff; }
 
 /* Banner Hero */
 .hero-banner {
   position: relative;
-  padding: 92px 0;
-  background: linear-gradient(105deg, rgba(20, 10, 7, 0.84), rgba(78, 18, 14, 0.68)),
+  padding: 88px 0;
+  background: linear-gradient(115deg, rgba(127, 29, 29, 0.56), rgba(180, 83, 9, 0.42), rgba(20, 83, 45, 0.34)),
     url('../assets/spice-set-banner.jpg') center/cover no-repeat;
   color: #fff;
   text-align: center;
 }
 
 .hero-inner {
-  max-width: 780px;
+  max-width: 740px;
   margin: 0 auto;
 }
 
 .glass-panel {
-  background: rgba(20, 11, 8, 0.42);
+  background: linear-gradient(145deg, rgba(127, 29, 29, 0.42), rgba(24, 14, 10, 0.48));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1.5px solid rgba(251, 191, 36, 0.48);
   border-radius: var(--radius);
-  padding: 44px 40px;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  padding: 42px 36px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .eyebrow {
@@ -160,7 +164,7 @@ button, input, select, textarea { font-family: inherit; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f6d58e;
+  color: #fde047;
   margin-bottom: 12px;
 }
 .section .eyebrow { color: var(--turmeric); }
@@ -170,21 +174,10 @@ button, input, select, textarea { font-family: inherit; }
   font-size: clamp(2.5rem, 4.8vw, 3.85rem);
   line-height: 1.08;
   margin-bottom: 16px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
-.hero-lead { color: #f0e6de; font-size: 1.04rem; margin-bottom: 28px; }
+.hero-lead { color: #fff7ed; font-size: 1.04rem; margin-bottom: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.hero-highlights {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.84rem;
-  color: #f6d58e;
-  font-weight: 600;
-}
 
 /* Sections & Glassy Background Banners */
 .section { padding: 60px 0; }
