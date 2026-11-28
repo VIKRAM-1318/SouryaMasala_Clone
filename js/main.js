@@ -65,7 +65,7 @@
       document.getElementById('finderNotes').textContent = item.notes;
       document.getElementById('finderHeat').textContent = item.heat;
       document.getElementById('finderDesc').textContent = item.desc;
-      document.getElementById('finderLink').href = 'contact-us/index.html?product=' + encodeURIComponent(item.product);
+      document.getElementById('finderLink').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(item.product);
     });
   });
 
@@ -97,7 +97,7 @@
       document.getElementById('modalCat').textContent = card.dataset.catLabel;
       document.getElementById('modalWeight').textContent = card.dataset.weight;
       document.getElementById('modalDesc').textContent = card.dataset.desc;
-      document.getElementById('modalInquiryBtn').href = 'contact-us/index.html?product=' + encodeURIComponent(card.dataset.title);
+      document.getElementById('modalInquiryBtn').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(card.dataset.title);
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
