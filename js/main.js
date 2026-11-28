@@ -14,7 +14,7 @@
   const dishMap = {
     biryani: {
       name: 'Shahi Biryani Masala',
-      img: 'assets/packs/08_biryani_masala.jpg',
+      img: 'assets/packs/08_biryani_masala.png',
       notes: 'Star Anise • Cardamom • Mace',
       heat: 'Aroma: Rich & Royal',
       desc: 'Infuses basmati rice and layered dum biryanis with unmistakable royal spice fragrance.',
@@ -22,7 +22,7 @@
     },
     curry: {
       name: 'Chicken & Garam Masala',
-      img: 'assets/packs/05_chicken_masala.jpg',
+      img: 'assets/packs/05_chicken_masala.png',
       notes: 'Byadgi Chilli • Cloves • Cinnamon',
       heat: 'Heat: Balanced & Robust',
       desc: 'Restaurant-style color and rich gravy depth crafted for memorable Sunday curries.',
@@ -30,7 +30,7 @@
     },
     sambar: {
       name: 'South Indian Sambar Powder',
-      img: 'assets/packs/07_sambar_powder.jpg',
+      img: 'assets/packs/07_sambar_powder.png',
       notes: 'Coriander • Fenugreek • Curry Leaf',
       heat: 'Profile: Tangy & Aromatic',
       desc: 'Roasted spice and lentil blend tailored for authentic hotel-style tiffin and meal sambar.',
@@ -38,7 +38,7 @@
     },
     tadka: {
       name: 'Pure Turmeric & Cumin',
-      img: 'assets/packs/01_turmeric_powder.jpg',
+      img: 'assets/packs/01_turmeric_powder.png',
       notes: 'High-Curcumin Haldi • Roasted Jeera',
       heat: 'Purity: 100% Single-Origin',
       desc: 'Natural golden hue and warm earthy aroma for everyday dals, sabzis, and tadkas.',
@@ -46,7 +46,7 @@
     },
     chaat: {
       name: 'Zesty Chaat Masala',
-      img: 'assets/packs/09_chaat_masala.jpg',
+      img: 'assets/packs/09_chaat_masala.png',
       notes: 'Black Salt • Amchur • Roasted Cumin',
       heat: 'Profile: Tangy & Savory',
       desc: 'Instant street-style punch for fresh fruits, snacks, salads, and tandoori platters.',
@@ -95,7 +95,6 @@
       document.getElementById('modalImg').alt = card.dataset.title;
       document.getElementById('modalTitle').textContent = card.dataset.title;
       document.getElementById('modalCat').textContent = card.dataset.catLabel;
-      document.getElementById('modalWeight').textContent = card.dataset.weight;
       document.getElementById('modalDesc').textContent = card.dataset.desc;
       document.getElementById('modalInquiryBtn').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(card.dataset.title);
       modal.classList.add('open');
