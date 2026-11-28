@@ -119,6 +119,7 @@ button, input, select, textarea { font-family: inherit; }
 .icon-btn.whatsapp { background: #25d366; }
 .icon-btn.email { background: #ea4335; }
 .icon-btn.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.icon-btn.maps { background: linear-gradient(135deg, #34a853 0%, #4285f4 50%, #ea4335 100%); }
 
 .mobile-menu-btn {
   display: none;
