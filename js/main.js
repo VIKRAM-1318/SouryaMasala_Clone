@@ -10,6 +10,65 @@
     });
   }
 
+  // Interactive Dish-to-Spice Finder
+  const dishMap = {
+    biryani: {
+      name: 'Shahi Biryani Masala',
+      img: 'assets/packs/08_biryani_masala.jpg',
+      notes: 'Star Anise • Cardamom • Mace',
+      heat: 'Aroma: Rich & Royal',
+      desc: 'Infuses basmati rice and layered dum biryanis with unmistakable royal spice fragrance.',
+      product: 'Biryani Masala'
+    },
+    curry: {
+      name: 'Chicken & Garam Masala',
+      img: 'assets/packs/05_chicken_masala.jpg',
+      notes: 'Byadgi Chilli • Cloves • Cinnamon',
+      heat: 'Heat: Balanced & Robust',
+      desc: 'Restaurant-style color and rich gravy depth crafted for memorable Sunday curries.',
+      product: 'Chicken Masala'
+    },
+    sambar: {
+      name: 'South Indian Sambar Powder',
+      img: 'assets/packs/07_sambar_powder.jpg',
+      notes: 'Coriander • Fenugreek • Curry Leaf',
+      heat: 'Profile: Tangy & Aromatic',
+      desc: 'Roasted spice and lentil blend tailored for authentic hotel-style tiffin and meal sambar.',
+      product: 'Sambar Powder'
+    },
+    tadka: {
+      name: 'Pure Turmeric & Cumin',
+      img: 'assets/packs/01_turmeric_powder.jpg',
+      notes: 'High-Curcumin Haldi • Roasted Jeera',
+      heat: 'Purity: 100% Single-Origin',
+      desc: 'Natural golden hue and warm earthy aroma for everyday dals, sabzis, and tadkas.',
+      product: 'Turmeric Powder'
+    },
+    chaat: {
+      name: 'Zesty Chaat Masala',
+      img: 'assets/packs/09_chaat_masala.jpg',
+      notes: 'Black Salt • Amchur • Roasted Cumin',
+      heat: 'Profile: Tangy & Savory',
+      desc: 'Instant street-style punch for fresh fruits, snacks, salads, and tandoori platters.',
+      product: 'Chaat Masala'
+    }
+  };
+
+  document.querySelectorAll('.finder-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const item = dishMap[tab.dataset.dish];
+      if (!item) return;
+      document.querySelectorAll('.finder-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      document.getElementById('finderImg').src = item.img;
+      document.getElementById('finderImg').alt = item.name;
+      document.getElementById('finderName').textContent = item.name;
+      document.getElementById('finderNotes').textContent = item.notes;
+      document.getElementById('finderHeat').textContent = item.heat;
+      document.getElementById('finderDesc').textContent = item.desc;
+      document.getElementById('finderLink').href = 'contact-us/index.html?product=' + encodeURIComponent(item.product);
+    });
+  });
+
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.product-card');
   filterBtns.forEach((btn) => {
