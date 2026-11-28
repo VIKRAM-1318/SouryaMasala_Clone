@@ -887,6 +887,45 @@ textarea {
   border: 1px solid var(--rule);
 }
 
+/* Spice Craft Visual Gallery */
+.spice-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.spice-tile {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.spice-tile.span-2 {
+  grid-column: span 2;
+}
+
+.spice-tile img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.spice-tile:hover img {
+  transform: scale(1.03);
+}
+
+.spice-tile-cap {
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
 .leadership-card h3 {
   font-family: var(--font-serif);
   font-size: 1.55rem;
@@ -1353,6 +1392,10 @@ textarea {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .spice-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1387,8 +1430,13 @@ textarea {
   .craft-gallery,
   .founder-layout,
   .partner-strip,
+  .spice-gallery-grid,
   .hero-pack-item.wide {
     grid-template-columns: 1fr;
+  }
+
+  .spice-tile.span-2 {
+    grid-column: span 1;
   }
 
   .spec-cell {
