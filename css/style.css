@@ -303,17 +303,35 @@ button, input, select, textarea { font-family: inherit; }
 .product-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); padding-top: 12px; }
 .link-action { background: none; border: none; color: var(--chilli); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
 
-/* Full-Width Feature Banner */
+/* Purity Journey Cards */
 .craft-banner {
   position: relative;
-  background: linear-gradient(95deg, rgba(24, 12, 9, 0.88), rgba(40, 18, 12, 0.68)),
-    url('../assets/List of Herbs And Spices Names A-Z.jpg') center/cover no-repeat;
+  background: rgba(24, 12, 9, 0.36);
+  backdrop-filter: blur(8px);
   color: #fff;
-  padding: 64px 0;
+  padding: 58px 0;
 }
-.craft-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center; }
-.banner-mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.banner-mosaic img { width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.25); }
+.purity-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.purity-card {
+  background: rgba(255, 250, 244, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(251, 191, 36, 0.48);
+  border-radius: var(--radius);
+  padding: 22px;
+  color: var(--ink);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+.purity-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--chilli);
+  margin-bottom: 8px;
+}
+.purity-card h3 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 6px; }
+.purity-card p { font-size: 0.86rem; color: var(--ink-muted); }
 
 /* Spice Gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -453,8 +471,8 @@ button, input, select, textarea { font-family: inherit; }
 .footer-bottom { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: #8f847b; }
 
 @media (max-width: 960px) {
-  .hero-split, .craft-grid, .contact-grid, .footer-grid, .customers-grid { grid-template-columns: 1fr; }
-  .products-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-split, .contact-grid, .footer-grid, .customers-grid { grid-template-columns: 1fr; }
+  .products-grid, .gallery-grid, .purity-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
   .nav-links, .header-actions .icon-links { display: none; }
@@ -463,7 +481,7 @@ button, input, select, textarea { font-family: inherit; }
     display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0;
     background: rgba(248, 243, 235, 0.96); backdrop-filter: var(--blur); padding: 18px 20px; border-bottom: 1px solid var(--rule);
   }
-  .products-grid, .gallery-grid, .founder-card, .banner-mosaic, .customer-card, .thanks-card, .finder-result { grid-template-columns: 1fr; }
+  .products-grid, .gallery-grid, .purity-grid, .founder-card, .customer-card, .thanks-card, .finder-result { grid-template-columns: 1fr; }
   .gallery-item.span-2, .hero-pack-card.wide { grid-column: span 1; flex-direction: column; }
   .hero-pack-card.wide img { width: 100%; }
 }
