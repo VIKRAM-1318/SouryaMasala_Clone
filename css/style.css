@@ -138,7 +138,7 @@ button, input, select, textarea { font-family: inherit; }
   position: relative;
   padding: 88px 0;
   background: linear-gradient(115deg, rgba(127, 29, 29, 0.56), rgba(180, 83, 9, 0.42), rgba(20, 83, 45, 0.34)),
-    url('../assets/spice-set-banner.jpg') center/cover no-repeat;
+    url('../assets/List of Herbs And Spices Names A-Z.jpg') center/cover no-repeat;
   color: #fff;
   text-align: center;
 }
@@ -331,16 +331,26 @@ button, input, select, textarea { font-family: inherit; }
 .founder-role { font-size: 0.8rem; font-weight: 700; color: var(--turmeric); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
 .founder-card p { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 10px; }
 
-/* Subpage Banner & Glass Prose */
+/* Subpage Banner & Glass Prose (Unified Vibrant Theme) */
 .page-banner {
-  background: linear-gradient(105deg, rgba(24, 12, 9, 0.88), rgba(105, 20, 20, 0.76)),
-    url('../assets/download.jpg') center/cover no-repeat;
+  background: linear-gradient(115deg, rgba(127, 29, 29, 0.58), rgba(180, 83, 9, 0.44), rgba(20, 83, 45, 0.34)),
+    url('../assets/List of Herbs And Spices Names A-Z.jpg') center/cover no-repeat;
   color: #fff;
-  padding: 52px 0;
+  padding: 58px 0;
   text-align: center;
 }
-.page-banner h1 { font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 8px; }
-.page-banner p { color: #f0e4dc; max-width: 620px; margin: 0 auto; font-size: 0.95rem; }
+.page-banner .container {
+  max-width: 780px;
+  background: linear-gradient(145deg, rgba(127, 29, 29, 0.42), rgba(24, 14, 10, 0.48));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(251, 191, 36, 0.48);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.page-banner h1 { font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 8px; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.3); }
+.page-banner p { color: #fff7ed; max-width: 620px; margin: 0 auto; font-size: 0.96rem; }
 
 .glass-card {
   background: var(--surface);
