@@ -35,6 +35,32 @@ button, input, select, textarea { font-family: inherit; }
 
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
+/* Official App Coming Soon Scrolling Ticker */
+.app-ticker {
+  background: linear-gradient(90deg, #611212 0%, #8b1e1e 50%, #b45309 100%);
+  color: #fff7ed;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 7px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.app-ticker-track {
+  display: inline-flex;
+  gap: 48px;
+  padding-left: 100%;
+  animation: tickerScroll 24s linear infinite;
+}
+.app-ticker:hover .app-ticker-track { animation-play-state: paused; }
+.app-ticker span { display: inline-flex; align-items: center; gap: 8px; }
+.app-ticker strong { color: #fde047; }
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
 /* Glassy Header */
 .site-header {
   position: sticky;
