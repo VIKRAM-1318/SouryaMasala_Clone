@@ -227,22 +227,40 @@
   const form = document.getElementById('b2bInquiryForm');
   if (form) {
     const pre = new URLSearchParams(window.location.search).get('product');
-    if (pre && document.getElementById('blends')) document.getElementById('blends').value = pre;
+    if (pre) {
+      const box = document.querySelector('#blends input[type="checkbox"][value="' + pre + '"]');
+      if (box) box.checked = true;
+    }
+
+    const isValidPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/\s/g, ''));
+    const isValidPincode = (v) => /^\d{6}$/.test(v.trim());
+    const selectedBlends = () =>
+      Array.from(document.querySelectorAll('#blends input[type="checkbox"]:checked')).map((c) => c.value);
+
+    const setErr = (id, msg) => {
+      const err = document.getElementById(id + 'Error');
+      if (err) err.textContent = msg;
+    };
 
     const validate = () => {
       let ok = true;
-      ['businessName', 'blends', 'deliveryCity'].forEach((id) => {
-        const el = document.getElementById(id);
-        const err = document.getElementById(id + 'Error');
-        const bad = !el.value.trim();
-        if (err) err.textContent = bad ? 'Required field' : '';
-        if (bad) ok = false;
-      });
+      const nameEl = document.getElementById('personName');
+      const phoneEl = document.getElementById('phoneNumber');
+      const pinEl = document.getElementById('pincode');
+      const businessEl = document.getElementById('businessName');
+      const cityEl = document.getElementById('deliveryCity');
+
+      if (!nameEl.value.trim()) { setErr('personName', 'Required field'); ok = false; } else setErr('personName', '');
+      if (!isValidPhone(phoneEl.value)) { setErr('phoneNumber', 'Enter a valid 10-digit mobile number'); ok = false; } else setErr('phoneNumber', '');
+      if (!businessEl.value.trim()) { setErr('businessName', 'Required field'); ok = false; } else setErr('businessName', '');
+      if (selectedBlends().length === 0) { setErr('blends', 'Pick at least one masala'); ok = false; } else setErr('blends', '');
+      if (!cityEl.value.trim()) { setErr('deliveryCity', 'Required field'); ok = false; } else setErr('deliveryCity', '');
+      if (!isValidPincode(pinEl.value)) { setErr('pincode', 'Enter a valid 6-digit pincode'); ok = false; } else setErr('pincode', '');
       return ok;
     };
 
     const buildMsg = () =>
-      `Hello Sourya Masala B2B Desk,\nBusiness: ${document.getElementById('businessName').value.trim()}\nBuyer Type: ${document.getElementById('buyerType').value}\nBlends: ${document.getElementById('blends').value.trim()}\nCity: ${document.getElementById('deliveryCity').value.trim()}\nNotes: ${document.getElementById('notes').value.trim()}`;
+      `Hello Sourya Masala B2B Desk,\nName: ${document.getElementById('personName').value.trim()}\nPhone: ${document.getElementById('phoneNumber').value.trim()}\nBusiness: ${document.getElementById('businessName').value.trim()}\nBuyer Type: ${document.getElementById('buyerType').value}\nBlends: ${selectedBlends().join(', ')}\nCity: ${document.getElementById('deliveryCity').value.trim()}\nPincode: ${document.getElementById('pincode').value.trim()}\nMonthly Volume: ${document.getElementById('monthlyVolume').value}\nNotes: ${document.getElementById('notes').value.trim()}`;
 
     const setStatus = (msg, err) => {
       const s = document.getElementById('formStatus');
@@ -265,5 +283,31 @@
         window.location.href = 'mailto:sales@souryamasala.com?subject=' + encodeURIComponent('B2B Bulk Spice Inquiry - Sourya Masala') + '&body=' + encodeURIComponent(buildMsg());
       });
     }
+  }
+
+  // App waitlist form (bulk section on the home page)
+  const waitlistForm = document.getElementById('waitlistForm');
+  if (waitlistForm) {
+    const isValidPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/\s/g, ''));
+    const setWaitErr = (id, msg) => {
+      const err = document.getElementById(id + 'Error');
+      if (err) err.textContent = msg;
+    };
+    waitlistForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById('waitlistName');
+      const phoneEl = document.getElementById('waitlistPhone');
+      let ok = true;
+      if (!nameEl.value.trim()) { setWaitErr('waitlistName', 'Required field'); ok = false; } else setWaitErr('waitlistName', '');
+      if (!isValidPhone(phoneEl.value)) { setWaitErr('waitlistPhone', 'Enter a valid 10-digit mobile number'); ok = false; } else setWaitErr('waitlistPhone', '');
+      const status = document.getElementById('waitlistStatus');
+      if (!ok) {
+        if (status) { status.textContent = 'Please fill in all required fields.'; status.className = 'form-status visible error'; }
+        return;
+      }
+      const msg = `Please notify me when the Sourya Masala app launches. Name: ${nameEl.value.trim()} Phone: ${phoneEl.value.trim()} Buyer type: ${document.getElementById('waitlistBuyerType').value} Monthly volume: ${document.getElementById('waitlistVolume').value}`;
+      if (status) { status.textContent = 'Opening WhatsApp — your waitlist request is ready to send.'; status.className = 'form-status visible success'; }
+      window.open('https://wa.me/917995274737?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    });
   }
 })();
