@@ -74,7 +74,27 @@
 
         <div class="glass-card" style="margin: 0; max-width: none;">
           <h2>Sample Kit Request Form</h2>
+          <div class="kit-box">
+            <h3>What&rsquo;s Inside the Kit</h3>
+            <p>Trial-size packs of all 9 masalas &mdash; Turmeric, Coriander, Cumin, Garam Masala, Chicken, Mutton, Sambar, Biryani and Chaat. Free, delivered across India.</p>
+            <h3>What Happens Next</h3>
+            <ol class="next-steps">
+              <li><span class="step-badge">1</span><div><strong>You request</strong><span>Fill in your details below.</span></div></li>
+              <li><span class="step-badge">2</span><div><strong>We call you within 24 hours</strong><span>To confirm your blends and delivery address.</span></div></li>
+              <li><span class="step-badge">3</span><div><strong>Kit arrives &mdash; taste it, then order bulk in the app</strong><span>Cook with it in your kitchen and place bulk orders when the app launches.</span></div></li>
+            </ol>
+          </div>
           <form id="b2bInquiryForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="personName">Your Name *</label>
+              <input type="text" id="personName" required placeholder="e.g. Surya Prakash" />
+              <span class="field-error" id="personNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number *</label>
+              <input type="tel" id="phoneNumber" inputmode="numeric" required placeholder="10-digit mobile number" />
+              <span class="field-error" id="phoneNumberError"></span>
+            </div>
             <div class="form-group">
               <label for="businessName">Business / Company Name *</label>
               <input type="text" id="businessName" required placeholder="e.g. Spice Route Kitchens Pvt Ltd" />
@@ -90,14 +110,37 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="blends">Selected Masala Blends *</label>
-              <input type="text" id="blends" required placeholder="e.g. Garam Masala, Turmeric, Shahi Biryani, Sambar" />
+              <span class="blend-label" id="blendsLabel">Selected Masala Blends *</span>
+              <div class="blend-checkbox-grid" id="blends" role="group" aria-labelledby="blendsLabel">
+                <label class="blend-check"><input type="checkbox" name="blends" value="Turmeric Powder" /> Turmeric Powder</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Coriander Powder" /> Coriander Powder</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Cumin Powder" /> Cumin Powder</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Garam Masala" /> Garam Masala</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Chicken Masala" /> Chicken Masala</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Mutton Masala" /> Mutton Masala</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Sambar Powder" /> Sambar Powder</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Biryani Masala" /> Biryani Masala</label>
+                <label class="blend-check"><input type="checkbox" name="blends" value="Chaat Masala" /> Chaat Masala</label>
+              </div>
               <span class="field-error" id="blendsError"></span>
             </div>
             <div class="form-group">
               <label for="deliveryCity">Delivery City &amp; State *</label>
               <input type="text" id="deliveryCity" required placeholder="e.g. Bengaluru, Karnataka" />
               <span class="field-error" id="deliveryCityError"></span>
+            </div>
+            <div class="form-group">
+              <label for="pincode">Pincode *</label>
+              <input type="text" id="pincode" inputmode="numeric" required placeholder="6-digit pincode" />
+              <span class="field-error" id="pincodeError"></span>
+            </div>
+            <div class="form-group">
+              <label for="monthlyVolume">Monthly Volume *</label>
+              <select id="monthlyVolume">
+                <option value="Under 25 kg">Under 25 kg</option>
+                <option value="25–100 kg">25–100 kg</option>
+                <option value="100 kg+">100 kg+</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="notes">Custom Blend / Packaging Notes</label>
@@ -147,6 +190,11 @@
       <div class="footer-bottom"><span>&copy; 2026 Sourya Masala Pvt Ltd. All rights reserved.</span><span>www.souryamasala.com</span></div>
     </div>
   </footer>
+  <div class="sticky-mobile-bar" aria-label="Quick actions">
+    <a href="#b2bInquiryForm" class="btn btn-primary">Free Sample Kit</a>
+    <a href="https://wa.me/917995274737" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Bulk Order</a>
+  </div>
+
   <script src="../js/main.js" defer></script>
 </body>
 </html>
