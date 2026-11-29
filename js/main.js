@@ -81,7 +81,21 @@
       document.getElementById('finderNotes').textContent = item.notes;
       document.getElementById('finderHeat').textContent = item.heat;
       document.getElementById('finderDesc').textContent = item.desc;
-      document.getElementById('finderLink').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(item.product);
+      const finderLink = document.getElementById('finderLink');
+      if (finderLink) {
+        if (finderLink.hasAttribute('data-finder-kit')) {
+          finderLink.setAttribute('data-finder-kit', item.product);
+          finderLink.href = '#sample-kit';
+        } else {
+          finderLink.href = 'request-sample-kit/index.html?product=' + encodeURIComponent(item.product);
+        }
+      }
+      const finderResult = document.querySelector('.finder-result');
+      if (finderResult) {
+        finderResult.classList.remove('is-switching');
+        void finderResult.offsetWidth;
+        finderResult.classList.add('is-switching');
+      }
     });
   });
 
@@ -206,11 +220,98 @@
           .map((s, idx) => `<li class="process-step"><span class="step-badge">0${idx + 1}</span><div><strong>${s[0]}</strong><span>${s[1]}</span></div></li>`)
           .join('');
       }
-      document.getElementById('modalInquiryBtn').href = 'request-sample-kit/index.html?product=' + encodeURIComponent(title);
+      const modalBtn = document.getElementById('modalInquiryBtn');
+      if (modalBtn) {
+        modalBtn.dataset.modalProduct = title;
+        modalBtn.href = document.getElementById('sample-kit')
+          ? '#sample-kit'
+          : 'request-sample-kit/index.html?product=' + encodeURIComponent(title);
+      }
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
   });
+
+  // Sample Kit Multi-Product Builder
+  const selectedKit = new Set();
+  const blendsInput = document.getElementById('blends');
+  const kitTray = document.getElementById('kitTray');
+  const kitTrayCount = document.getElementById('kitTrayCount');
+  const kitTrayList = document.getElementById('kitTrayList');
+  const mobileStickyOrder = document.getElementById('mobileStickyOrder');
+
+  function syncKitUI(updateInput = true) {
+    const items = Array.from(selectedKit);
+    document.querySelectorAll('[data-add-kit]').forEach((btn) => {
+      const active = selectedKit.has(btn.dataset.addKit);
+      btn.classList.toggle('in-kit', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '✓ Added' : '+ Add to Kit';
+    });
+    document.querySelectorAll('[data-kit-chip]').forEach((chip) => {
+      chip.classList.toggle('selected', selectedKit.has(chip.dataset.kitChip));
+    });
+    if (updateInput && blendsInput) {
+      blendsInput.value = items.join(', ');
+    }
+    if (kitTray && kitTrayCount && kitTrayList) {
+      kitTray.hidden = items.length === 0;
+      kitTrayCount.textContent = `${items.length} ${items.length === 1 ? 'spice' : 'spices'} selected`;
+      kitTrayList.textContent = items.join(' • ');
+    }
+    if (mobileStickyOrder) {
+      mobileStickyOrder.textContent = items.length > 0
+        ? `Order Sample Kit (${items.length})`
+        : 'Order Sample Kit';
+    }
+  }
+
+  function toggleKitItem(name) {
+    if (!name) return;
+    if (selectedKit.has(name)) {
+      selectedKit.delete(name);
+    } else {
+      selectedKit.add(name);
+    }
+    syncKitUI(true);
+  }
+
+  function addKitItem(name) {
+    if (!name) return;
+    selectedKit.add(name);
+    syncKitUI(true);
+  }
+
+  document.querySelectorAll('[data-add-kit]').forEach((btn) => {
+    btn.addEventListener('click', () => toggleKitItem(btn.dataset.addKit));
+  });
+
+  document.querySelectorAll('[data-kit-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => toggleKitItem(chip.dataset.kitChip));
+  });
+
+  const finderKitLink = document.getElementById('finderLink');
+  if (finderKitLink && finderKitLink.hasAttribute('data-finder-kit')) {
+    finderKitLink.addEventListener('click', () => {
+      addKitItem(finderKitLink.getAttribute('data-finder-kit'));
+    });
+  }
+
+  const modalInquiryBtn = document.getElementById('modalInquiryBtn');
+  if (modalInquiryBtn && document.getElementById('sample-kit')) {
+    modalInquiryBtn.addEventListener('click', () => {
+      addKitItem(modalInquiryBtn.dataset.modalProduct);
+      closeModal();
+    });
+  }
+
+  const kitTrayClear = document.getElementById('kitTrayClear');
+  if (kitTrayClear) {
+    kitTrayClear.addEventListener('click', () => {
+      selectedKit.clear();
+      syncKitUI(true);
+    });
+  }
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
@@ -224,43 +325,71 @@
     });
   });
 
+  // About Our Company Tabs (Mission / Vision / Values)
+  document.querySelectorAll('[data-about-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.aboutTab;
+      document.querySelectorAll('[data-about-tab]').forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('[data-about-panel]').forEach((panel) => {
+        const show = panel.dataset.aboutPanel === target;
+        panel.hidden = !show;
+        panel.classList.remove('active');
+        if (show) {
+          void panel.offsetWidth;
+          panel.classList.add('active');
+        }
+      });
+    });
+  });
+
+  // Why Choose Sourya Accordion
+  document.querySelectorAll('.why-question').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.why-item');
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      const sign = btn.querySelector('.why-toggle');
+      if (sign) sign.textContent = open ? '−' : '+';
+    });
+  });
+
   const form = document.getElementById('b2bInquiryForm');
   if (form) {
     const pre = new URLSearchParams(window.location.search).get('product');
-    if (pre) {
-      const box = document.querySelector('#blends input[type="checkbox"][value="' + pre + '"]');
-      if (box) box.checked = true;
-    }
-
-    const isValidPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/\s/g, ''));
-    const isValidPincode = (v) => /^\d{6}$/.test(v.trim());
-    const selectedBlends = () =>
-      Array.from(document.querySelectorAll('#blends input[type="checkbox"]:checked')).map((c) => c.value);
-
-    const setErr = (id, msg) => {
-      const err = document.getElementById(id + 'Error');
-      if (err) err.textContent = msg;
-    };
+    if (pre && document.getElementById('blends')) document.getElementById('blends').value = pre;
 
     const validate = () => {
       let ok = true;
-      const nameEl = document.getElementById('personName');
-      const phoneEl = document.getElementById('phoneNumber');
-      const pinEl = document.getElementById('pincode');
-      const businessEl = document.getElementById('businessName');
-      const cityEl = document.getElementById('deliveryCity');
-
-      if (!nameEl.value.trim()) { setErr('personName', 'Required field'); ok = false; } else setErr('personName', '');
-      if (!isValidPhone(phoneEl.value)) { setErr('phoneNumber', 'Enter a valid 10-digit mobile number'); ok = false; } else setErr('phoneNumber', '');
-      if (!businessEl.value.trim()) { setErr('businessName', 'Required field'); ok = false; } else setErr('businessName', '');
-      if (selectedBlends().length === 0) { setErr('blends', 'Pick at least one masala'); ok = false; } else setErr('blends', '');
-      if (!cityEl.value.trim()) { setErr('deliveryCity', 'Required field'); ok = false; } else setErr('deliveryCity', '');
-      if (!isValidPincode(pinEl.value)) { setErr('pincode', 'Enter a valid 6-digit pincode'); ok = false; } else setErr('pincode', '');
+      ['businessName', 'contactPhone', 'blends', 'deliveryCity'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const err = document.getElementById(id + 'Error');
+        const bad = !el.value.trim();
+        if (err) err.textContent = bad ? 'Required field' : '';
+        if (bad) ok = false;
+      });
       return ok;
     };
 
-    const buildMsg = () =>
-      `Hello Sourya Masala B2B Desk,\nName: ${document.getElementById('personName').value.trim()}\nPhone: ${document.getElementById('phoneNumber').value.trim()}\nBusiness: ${document.getElementById('businessName').value.trim()}\nBuyer Type: ${document.getElementById('buyerType').value}\nBlends: ${selectedBlends().join(', ')}\nCity: ${document.getElementById('deliveryCity').value.trim()}\nPincode: ${document.getElementById('pincode').value.trim()}\nMonthly Volume: ${document.getElementById('monthlyVolume').value}\nNotes: ${document.getElementById('notes').value.trim()}`;
+    const buildMsg = () => {
+      const phoneEl = document.getElementById('contactPhone');
+      const volEl = document.getElementById('monthlyVolume');
+      const lines = [
+        'Hello Sourya Masala Desk,',
+        `Name / Business: ${document.getElementById('businessName').value.trim()}`,
+        phoneEl ? `Phone / WhatsApp: ${phoneEl.value.trim()}` : null,
+        `Buyer Type: ${document.getElementById('buyerType').value}`,
+        `Selected Blends: ${document.getElementById('blends').value.trim()}`,
+        `City: ${document.getElementById('deliveryCity').value.trim()}`,
+        volEl ? `Monthly Need: ${volEl.value}` : null,
+        `Notes: ${document.getElementById('notes').value.trim() || 'None'}`
+      ].filter(Boolean);
+      return lines.join('\n');
+    };
 
     const setStatus = (msg, err) => {
       const s = document.getElementById('formStatus');
@@ -285,29 +414,304 @@
     }
   }
 
-  // App waitlist form (bulk section on the home page)
-  const waitlistForm = document.getElementById('waitlistForm');
-  if (waitlistForm) {
-    const isValidPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/\s/g, ''));
-    const setWaitErr = (id, msg) => {
-      const err = document.getElementById(id + 'Error');
-      if (err) err.textContent = msg;
-    };
-    waitlistForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameEl = document.getElementById('waitlistName');
-      const phoneEl = document.getElementById('waitlistPhone');
-      let ok = true;
-      if (!nameEl.value.trim()) { setWaitErr('waitlistName', 'Required field'); ok = false; } else setWaitErr('waitlistName', '');
-      if (!isValidPhone(phoneEl.value)) { setWaitErr('waitlistPhone', 'Enter a valid 10-digit mobile number'); ok = false; } else setWaitErr('waitlistPhone', '');
-      const status = document.getElementById('waitlistStatus');
-      if (!ok) {
-        if (status) { status.textContent = 'Please fill in all required fields.'; status.className = 'form-status visible error'; }
+  // Rolling Number Counter Effect (About Us Metrics)
+  const rollNums = document.querySelectorAll('.roll-num[data-target]');
+  if (rollNums.length) {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animateCounter = (el) => {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      const target = Number(el.dataset.target) || 0;
+      const suffix = el.dataset.suffix || '';
+      if (reduceMotion) {
+        el.textContent = target + suffix;
         return;
       }
-      const msg = `Please notify me when the Sourya Masala app launches. Name: ${nameEl.value.trim()} Phone: ${phoneEl.value.trim()} Buyer type: ${document.getElementById('waitlistBuyerType').value} Monthly volume: ${document.getElementById('waitlistVolume').value}`;
-      if (status) { status.textContent = 'Opening WhatsApp — your waitlist request is ready to send.'; status.className = 'form-status visible success'; }
-      window.open('https://wa.me/917995274737?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
-    });
+      const duration = 1600;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(target * eased);
+        el.textContent = val + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = target + suffix;
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      rollNums.forEach((el) => obs.observe(el));
+    } else {
+      rollNums.forEach(animateCounter);
+    }
   }
+
+  // Brand Showcase Auto-Scrolling Carousel
+  const showcaseCarousel = document.getElementById('showcaseCarousel');
+  const showcaseTrack = document.getElementById('showcaseTrack');
+  const showcaseDots = document.querySelectorAll('.showcase-dot');
+  const showcasePrev = document.getElementById('showcasePrev');
+  const showcaseNext = document.getElementById('showcaseNext');
+
+  if (showcaseCarousel && showcaseTrack) {
+    const totalSlides = showcaseTrack.children.length;
+    let currentSlide = 0;
+    let slidePaused = false;
+    let touchStartX = 0;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      showcaseTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      showcaseDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    if (showcasePrev) showcasePrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+    if (showcaseNext) showcaseNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+    showcaseDots.forEach((dot) => {
+      dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide) || 0));
+    });
+
+    showcaseCarousel.addEventListener('mouseenter', () => { slidePaused = true; });
+    showcaseCarousel.addEventListener('mouseleave', () => { slidePaused = false; });
+    showcaseCarousel.addEventListener('touchstart', (e) => {
+      slidePaused = true;
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    showcaseCarousel.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+      window.setTimeout(() => { slidePaused = false; }, 2500);
+    }, { passive: true });
+
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      window.setInterval(() => {
+        if (!slidePaused) goToSlide(currentSlide + 1);
+      }, 5000);
+    }
+  }
+
+  // Seamless Infinite Customer Reviews Marquee + Prev/Next Buttons
+  const reviewsMarquee = document.querySelector('.customers-marquee');
+  const reviewsTrack = document.querySelector('.customers-grid.customers-track');
+  const reviewsPrev = document.getElementById('reviewsPrev');
+  const reviewsNext = document.getElementById('reviewsNext');
+
+  if (reviewsMarquee && reviewsTrack) {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      Array.from(reviewsTrack.children).forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        reviewsTrack.appendChild(clone);
+      });
+    }
+
+    let paused = false;
+    let rafId = null;
+
+    function tickReviews() {
+      if (!paused && !reduceMotion) {
+        reviewsMarquee.scrollLeft += 0.55;
+        const half = reviewsTrack.scrollWidth / 2;
+        if (half > 0 && reviewsMarquee.scrollLeft >= half) {
+          reviewsMarquee.scrollLeft -= half;
+        }
+      }
+      rafId = window.requestAnimationFrame(tickReviews);
+    }
+
+    reviewsMarquee.addEventListener('mouseenter', () => { paused = true; });
+    reviewsMarquee.addEventListener('mouseleave', () => { paused = false; });
+    reviewsMarquee.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    reviewsMarquee.addEventListener('touchend', () => {
+      window.setTimeout(() => { paused = false; }, 2000);
+    }, { passive: true });
+
+    const stepReview = (dir) => {
+      const card = reviewsTrack.querySelector('.customer-card');
+      const step = card ? card.offsetWidth + 22 : 340;
+      const half = reviewsTrack.scrollWidth / 2;
+      if (dir < 0 && reviewsMarquee.scrollLeft <= 5 && half > 0) {
+        reviewsMarquee.scrollLeft += half;
+      }
+      paused = true;
+      reviewsMarquee.scrollBy({ left: dir * step, behavior: 'smooth' });
+      window.setTimeout(() => { paused = false; }, 1600);
+    };
+
+    if (reviewsPrev) reviewsPrev.addEventListener('click', () => stepReview(-1));
+    if (reviewsNext) reviewsNext.addEventListener('click', () => stepReview(1));
+
+    if (!reduceMotion) rafId = window.requestAnimationFrame(tickReviews);
+  }
+
+  // Running 3D-Styled Anime Masala Mascot (Time-zone aware, end-to-end across all pages)
+  (function initAnimeMascot() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const hour = new Date().getHours();
+    const timeGreeting = hour >= 5 && hour < 12
+      ? 'Good morning'
+      : hour >= 12 && hour < 17
+        ? 'Good afternoon'
+        : hour >= 17 && hour < 21
+          ? 'Good evening'
+          : 'Late-night cravings';
+
+    const lines = [
+      `${timeGreeting}, gorgeous~ 😉 Looking for something hot & unforgettable? Taste a pinch of Sourya Masala and watch your kitchen fall in love~ ❤️`,
+      'Hey cutie~ ✨ One spoonful of our sun-cured masala turns an ordinary meal into pure romance on a plate! Order your Sample Kit~ 😘',
+      'Don\'t just look at me like that, chef~ 🔥 Try our Royal Biryani & Garam Masala—guaranteed to steal your heart~ 🌶️',
+      'Before I run off~ 😉 Let me spice up your day! Grab a Sample Kit now and taste the magic yourself~ 💋'
+    ];
+
+    const sampleHref = document.getElementById('sample-kit')
+      ? '#sample-kit'
+      : (window.location.pathname.includes('/index.html') || !window.location.pathname.match(/\/[^/]+\/index\.html$/))
+        ? 'request-sample-kit/index.html'
+        : '../request-sample-kit/index.html';
+
+    const wrap = document.createElement('aside');
+    wrap.className = 'anime-mascot';
+    wrap.setAttribute('aria-label', 'Sourya Masala Mascot');
+    wrap.innerHTML = `
+      <svg class="anime-sprite" viewBox="0 0 84 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="skin3d" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffebd9"/>
+            <stop offset="65%" stop-color="#f7c8a4"/>
+            <stop offset="100%" stop-color="#d99a70"/>
+          </radialGradient>
+          <linearGradient id="hair3d" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4a251d"/>
+            <stop offset="50%" stop-color="#26120e"/>
+            <stop offset="100%" stop-color="#120705"/>
+          </linearGradient>
+          <linearGradient id="dress3d" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="55%" stop-color="#b91c1c"/>
+            <stop offset="100%" stop-color="#611212"/>
+          </linearGradient>
+          <linearGradient id="gold3d" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <!-- Ground 3D Shadow -->
+        <ellipse cx="42" cy="94" rx="20" ry="4" fill="rgba(0,0,0,0.35)"/>
+        <!-- Hair back -->
+        <path d="M22 33 C14 46, 17 62, 24 66 L58 66 C65 62, 68 46, 60 33 Z" fill="url(#hair3d)"/>
+        <!-- Legs -->
+        <g class="anime-leg-l">
+          <rect x="31" y="69" width="7.5" height="19" rx="3.7" fill="url(#skin3d)"/>
+          <ellipse cx="34.5" cy="89" rx="6" ry="3.4" fill="url(#dress3d)"/>
+        </g>
+        <g class="anime-leg-r">
+          <rect x="44" y="69" width="7.5" height="19" rx="3.7" fill="url(#skin3d)"/>
+          <ellipse cx="47.5" cy="89" rx="6" ry="3.4" fill="url(#dress3d)"/>
+        </g>
+        <!-- 3D Dress & Apron -->
+        <path d="M26 49 L56 49 L61 74 L21 74 Z" fill="url(#dress3d)"/>
+        <path d="M31 51 L51 51 L53 72 L29 72 Z" fill="#fff7ed"/>
+        <ellipse cx="41" cy="61" rx="6.5" ry="3.8" fill="#920b0b" stroke="url(#gold3d)" stroke-width="1.3"/>
+        <!-- Waving Arm holding 3D Masala Pouch -->
+        <g class="anime-arm-wave">
+          <path d="M55 51 L68 40" stroke="url(#skin3d)" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="63" y="28" width="13" height="16" rx="2.5" fill="url(#gold3d)" stroke="#fef08a" stroke-width="1.2"/>
+          <text x="69.5" y="39" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">S</text>
+        </g>
+        <!-- Left Arm -->
+        <path d="M27 51 L16 61" stroke="url(#skin3d)" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- 3D Face -->
+        <circle cx="41" cy="34" r="16.5" fill="url(#skin3d)"/>
+        <!-- Bangs & Hair Highlight -->
+        <path d="M23 31 C24 17, 58 17, 59 31 C55 24, 48 25, 43 29 C39 24, 30 24, 23 31 Z" fill="url(#hair3d)"/>
+        <path d="M29 22 Q41 19 52 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 3D Chef Headband -->
+        <rect x="25" y="18" width="32" height="6.5" rx="3.2" fill="url(#dress3d)" stroke="url(#gold3d)" stroke-width="1.3"/>
+        <!-- Expressive Anime Eyes -->
+        <ellipse cx="34" cy="35" rx="2.9" ry="3.6" fill="#1e1613"/>
+        <circle cx="35.1" cy="33.5" r="1.2" fill="#ffffff"/>
+        <circle cx="33.2" cy="36.2" r="0.6" fill="#fde047"/>
+        <path d="M44 35 Q47.5 31 51 35" fill="none" stroke="#1e1613" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Blush & Flirty Smile -->
+        <ellipse cx="29.5" cy="40" rx="3.2" ry="1.7" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="52" cy="40" rx="3.2" ry="1.7" fill="#fb7185" opacity="0.65"/>
+        <path d="M37 42 Q41 46 45 42" fill="none" stroke="#991b1b" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="anime-bubble">
+        <button type="button" class="anime-bubble-close" aria-label="Close mascot message">&times;</button>
+        <p id="animeLine"></p>
+        <a href="${sampleHref}" class="anime-bubble-cta">Order Sample Kit &rarr;</a>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const lineEl = wrap.querySelector('#animeLine');
+    const closeEl = wrap.querySelector('.anime-bubble-close');
+    const corners = ['corner-bl', 'corner-br'];
+    let idx = 0;
+    let dismissed = false;
+    let hideTimer = null;
+    let visitTimer = null;
+
+    function finishMascot() {
+      dismissed = true;
+      clearTimeout(hideTimer);
+      clearInterval(visitTimer);
+      wrap.classList.remove('is-active', 'is-running');
+      window.setTimeout(() => {
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      }, 450);
+    }
+
+    function runVisit() {
+      if (dismissed || idx >= lines.length) {
+        finishMascot();
+        return;
+      }
+      const corner = corners[idx % corners.length];
+      wrap.classList.remove('corner-bl', 'corner-br', 'is-active', 'is-exit-right', 'is-exit-left');
+      wrap.classList.add(corner);
+      void wrap.offsetWidth;
+      wrap.classList.add('is-active', 'is-running');
+      lineEl.textContent = lines[idx];
+      idx += 1;
+
+      window.setTimeout(() => {
+        wrap.classList.remove('is-running');
+      }, 3200);
+
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        wrap.classList.add('is-running');
+        wrap.classList.remove('is-active');
+        wrap.classList.add(corner === 'corner-bl' ? 'is-exit-right' : 'is-exit-left');
+        window.setTimeout(() => {
+          wrap.classList.remove('is-running', 'is-exit-right', 'is-exit-left');
+          if (idx >= lines.length) {
+            finishMascot();
+          }
+        }, 5200);
+      }, 9000);
+    }
+
+    closeEl.addEventListener('click', finishMascot);
+
+    window.setTimeout(runVisit, 5000);
+    visitTimer = window.setInterval(runVisit, 27000);
+  })();
 })();
