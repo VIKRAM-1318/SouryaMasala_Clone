@@ -708,3 +708,137 @@ button, input, select, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .app-ticker-track { animation: none; padding-left: 0; }
 }
+
+/* ---- Sourya rebuild: hero steps, bulk section, Telugu names, sticky bar ---- */
+.hero-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 22px;
+  color: #fff7ed;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.hero-steps li { display: flex; align-items: center; gap: 8px; }
+.hero-step-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #fbbf24; color: #1e1613;
+  font-size: 0.76rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Bulk orders section */
+.bulk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.bulk-points { list-style: none; display: grid; gap: 14px; margin-bottom: 22px; }
+.bulk-points li {
+  background: linear-gradient(145deg, rgba(127, 29, 29, 0.52), rgba(28, 13, 9, 0.62));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(251, 191, 36, 0.52);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: #f5ebe0;
+  font-size: 0.92rem;
+}
+.bulk-points li strong { color: #fde047; }
+.bulk-slabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bulk-slab {
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+  color: #fff7ed;
+}
+.bulk-slab strong { display: block; color: #fde047; font-size: 1rem; }
+.bulk-slab span { font-size: 0.78rem; color: #f5ebe0; }
+.bulk-waitlist p { color: #f5ebe0; font-size: 0.92rem; }
+
+/* Telugu names + veg badge on product cards */
+.product-telugu { font-size: 0.85rem; color: #fde047; margin-bottom: 6px; font-weight: 600; }
+.product-meta { flex-wrap: wrap; gap: 6px; }
+.veg-badge {
+  background: rgba(22, 163, 74, 0.25);
+  border: 1px solid rgba(74, 222, 128, 0.6);
+  color: #bbf7d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Sample-kit page: kit box + next steps + blend checkboxes */
+.kit-box {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.kit-box h3 { margin-top: 0; }
+.kit-box p { color: #f5ebe0; font-size: 0.9rem; }
+.next-steps { list-style: none; display: grid; gap: 10px; }
+.next-steps li {
+  display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start;
+}
+.next-steps strong { display: block; font-size: 0.88rem; color: #fde047; }
+.next-steps span { font-size: 0.82rem; color: #f5ebe0; }
+
+.blend-label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #fff7ed; }
+.blend-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.blend-check {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  color: #fff7ed;
+  cursor: pointer;
+}
+.blend-check input { accent-color: #fbbf24; width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Sticky mobile bottom bar */
+.sticky-mobile-bar { display: none; }
+.btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34); }
+.btn-whatsapp:hover { transform: translateY(-2px); background: #1eb856; }
+
+@media (max-width: 960px) {
+  .bulk-grid { grid-template-columns: 1fr; }
+  .hero-steps { justify-content: center; }
+}
+
+@media (max-width: 860px) {
+  .sticky-mobile-bar {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 200;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(24, 16, 13, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(251, 191, 36, 0.45);
+  }
+  .sticky-mobile-bar .btn { flex: 1; padding: 12px 8px; font-size: 0.85rem; }
+  body { padding-bottom: 68px; }
+}
+
+@media (max-width: 640px) {
+  .blend-checkbox-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-steps { flex-direction: column; gap: 6px; align-items: center; }
+}
+
+@media (max-width: 380px) {
+  .blend-checkbox-grid { grid-template-columns: 1fr; }
+  .bulk-slabs { grid-template-columns: 1fr; }
+}
