@@ -236,27 +236,6 @@ button, input, select, textarea { font-family: inherit; }
   max-width: 860px;
   margin: 0 auto;
 }
-.closing-cta-card {
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
-  background: linear-gradient(145deg, rgba(127, 29, 29, 0.56), rgba(28, 13, 9, 0.68));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid rgba(251, 191, 36, 0.55);
-  border-radius: var(--radius);
-  padding: clamp(26px, 4vw, 42px) 24px;
-  color: #ffffff;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-.closing-cta-card h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.12;
-  margin-bottom: 20px;
-  color: #ffffff;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-}
 .finder-card {
   background: linear-gradient(145deg, rgba(127, 29, 29, 0.54), rgba(28, 13, 9, 0.64));
   backdrop-filter: blur(18px);
@@ -1359,7 +1338,6 @@ section[id] { scroll-margin-top: 104px; }
   .hero-actions .btn { width: 100%; }
 
   .finder-card { padding: 18px 16px; }
-  .closing-cta-card { padding: 24px 16px; }
   .finder-title { font-size: 1.25rem; }
   .finder-tab { padding: 7px 12px; font-size: 0.78rem; }
   .finder-result { grid-template-columns: 1fr; gap: 12px; text-align: center; }
@@ -1370,7 +1348,7 @@ section[id] { scroll-margin-top: 104px; }
     grid-template-columns: 1fr;
   }
   .customer-card {
-    flex: 0 0 285px;
+    flex: 0 0 min(285px, calc(100vw - 44px));
     grid-template-columns: 1fr;
   }
   .customers-grid.customers-track { gap: 14px; }
@@ -1450,12 +1428,13 @@ section[id] { scroll-margin-top: 104px; }
 }
 
 @media (max-width: 380px) {
+  .sprite-hidden-xs { display: none; }
   .header-inner { gap: 8px; }
   .brand-mark-title { padding: 6px 16px; font-size: 1.15rem; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-item.span-2 { grid-column: span 1; }
-  .gallery-item img { height: 170px; }
   .product-foot .btn { flex: 1 1 auto; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .anime-mascot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

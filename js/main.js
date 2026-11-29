@@ -1,6 +1,27 @@
 (function () {
   'use strict';
 
+  // Global Error Handler & Safe Execution Helper
+  window.addEventListener('error', (event) => {
+    if (event && event.target && event.target.tagName === 'IMG') {
+      event.target.style.visibility = 'hidden';
+      return;
+    }
+    console.warn('[SouryaMasala] Caught runtime error:', event.message || event.error);
+  }, true);
+
+  window.addEventListener('unhandledrejection', (event) => {
+    console.warn('[SouryaMasala] Unhandled promise rejection:', event.reason);
+  });
+
+  function safeRun(label, fn) {
+    try {
+      fn();
+    } catch (err) {
+      console.warn(`[SouryaMasala] Error in ${label}:`, err);
+    }
+  }
+
   const menuBtn = document.getElementById('mobileMenuBtn');
   const nav = document.getElementById('navLinks');
   if (menuBtn && nav) {
@@ -75,12 +96,19 @@
       const item = dishMap[tab.dataset.dish];
       if (!item) return;
       document.querySelectorAll('.finder-tab').forEach((t) => t.classList.toggle('active', t === tab));
-      document.getElementById('finderImg').src = item.img;
-      document.getElementById('finderImg').alt = item.name;
-      document.getElementById('finderName').textContent = item.name;
-      document.getElementById('finderNotes').textContent = item.notes;
-      document.getElementById('finderHeat').textContent = item.heat;
-      document.getElementById('finderDesc').textContent = item.desc;
+      const finderImg = document.getElementById('finderImg');
+      const finderName = document.getElementById('finderName');
+      const finderNotes = document.getElementById('finderNotes');
+      const finderHeat = document.getElementById('finderHeat');
+      const finderDesc = document.getElementById('finderDesc');
+      if (finderImg) {
+        finderImg.src = item.img;
+        finderImg.alt = item.name;
+      }
+      if (finderName) finderName.textContent = item.name;
+      if (finderNotes) finderNotes.textContent = item.notes;
+      if (finderHeat) finderHeat.textContent = item.heat;
+      if (finderDesc) finderDesc.textContent = item.desc;
       const finderLink = document.getElementById('finderLink');
       if (finderLink) {
         if (finderLink.hasAttribute('data-finder-kit')) {
@@ -205,13 +233,19 @@
     el.addEventListener('click', () => {
       const card = el.closest('.product-card');
       if (!modal || !card) return;
-      const title = card.dataset.title;
+      const title = card.dataset.title || '';
       const info = makingProcesses[title];
-      document.getElementById('modalImg').src = card.dataset.img;
-      document.getElementById('modalImg').alt = title;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalCat').textContent = card.dataset.catLabel;
-      document.getElementById('modalDesc').textContent = card.dataset.desc;
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCat = document.getElementById('modalCat');
+      const modalDesc = document.getElementById('modalDesc');
+      if (modalImg) {
+        modalImg.src = card.dataset.img || '';
+        modalImg.alt = title;
+      }
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalCat) modalCat.textContent = card.dataset.catLabel || '';
+      if (modalDesc) modalDesc.textContent = card.dataset.desc || '';
       const ingEl = document.getElementById('modalIngredients');
       if (ingEl && info) ingEl.innerHTML = '<strong>Key Ingredients:</strong> ' + info.ingredients;
       const procEl = document.getElementById('modalProcess');
@@ -368,48 +402,72 @@
         const el = document.getElementById(id);
         if (!el) return;
         const err = document.getElementById(id + 'Error');
-        const bad = !el.value.trim();
-        if (err) err.textContent = bad ? 'Required field' : '';
-        if (bad) ok = false;
+        const val = el.value.trim();
+        let msg = '';
+        if (!val) {
+          msg = 'Required field';
+        } else if (id === 'contactPhone' && val.replace(/\D/g, '').length < 7) {
+          msg = 'Enter a valid phone number';
+        }
+        if (err) err.textContent = msg;
+        if (msg) ok = false;
       });
       return ok;
     };
 
+    const getVal = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    };
+
     const buildMsg = () => {
-      const phoneEl = document.getElementById('contactPhone');
-      const volEl = document.getElementById('monthlyVolume');
+      const phone = getVal('contactPhone');
+      const vol = getVal('monthlyVolume');
       const lines = [
         'Hello Sourya Masala Desk,',
-        `Name / Business: ${document.getElementById('businessName').value.trim()}`,
-        phoneEl ? `Phone / WhatsApp: ${phoneEl.value.trim()}` : null,
-        `Buyer Type: ${document.getElementById('buyerType').value}`,
-        `Selected Blends: ${document.getElementById('blends').value.trim()}`,
-        `City: ${document.getElementById('deliveryCity').value.trim()}`,
-        volEl ? `Monthly Need: ${volEl.value}` : null,
-        `Notes: ${document.getElementById('notes').value.trim() || 'None'}`
+        `Name / Business: ${getVal('businessName')}`,
+        phone ? `Phone / WhatsApp: ${phone}` : null,
+        `Buyer Type: ${getVal('buyerType')}`,
+        `Selected Blends: ${getVal('blends')}`,
+        `City: ${getVal('deliveryCity')}`,
+        vol ? `Monthly Need: ${vol}` : null,
+        `Notes: ${getVal('notes') || 'None'}`
       ].filter(Boolean);
       return lines.join('\n');
     };
 
     const setStatus = (msg, err) => {
       const s = document.getElementById('formStatus');
+      if (!s) return;
       s.textContent = msg;
       s.className = 'form-status visible ' + (err ? 'error' : 'success');
     };
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!validate()) return setStatus('Please fill in all required fields.', true);
-      setStatus('Opening WhatsApp B2B Desk...', false);
-      window.open('https://wa.me/917995274737?text=' + encodeURIComponent(buildMsg()), '_blank', 'noopener,noreferrer');
+      try {
+        if (!validate()) return setStatus('Please fill in all required fields.', true);
+        const waUrl = 'https://wa.me/917995274737?text=' + encodeURIComponent(buildMsg());
+        setStatus('Opening WhatsApp B2B Desk...', false);
+        const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (!win) window.location.href = waUrl;
+      } catch (err) {
+        console.warn('[SouryaMasala] Form submit error:', err);
+        setStatus('Could not open WhatsApp automatically. Please contact +91 79952 74737.', true);
+      }
     });
 
     const emailBtn = document.getElementById('sendEmailBtn');
     if (emailBtn) {
       emailBtn.addEventListener('click', () => {
-        if (!validate()) return setStatus('Please fill in all required fields.', true);
-        setStatus('Opening email client...', false);
-        window.location.href = 'mailto:sales@souryamasala.com?subject=' + encodeURIComponent('B2B Bulk Spice Inquiry - Sourya Masala') + '&body=' + encodeURIComponent(buildMsg());
+        try {
+          if (!validate()) return setStatus('Please fill in all required fields.', true);
+          setStatus('Opening email client...', false);
+          window.location.href = 'mailto:sales@souryamasala.com?subject=' + encodeURIComponent('B2B Bulk Spice Inquiry - Sourya Masala') + '&body=' + encodeURIComponent(buildMsg());
+        } catch (err) {
+          console.warn('[SouryaMasala] Email error:', err);
+          setStatus('Could not open email client. Please email sales@souryamasala.com.', true);
+        }
       });
     }
   }
