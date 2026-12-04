@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 175" role="img" aria-label="Sourya Masala — Superior Spices. Superior Taste.">
   <ellipse cx="180" cy="62" rx="126" ry="50" fill="#920b0b" stroke="#fbbf24" stroke-width="6"/>
   <text x="180" y="75" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="1.5" fill="#ffffff">SOURYA</text>
-  <text x="314" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">&#174;</text>
+  <circle cx="299" cy="22" r="13" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="299" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="800" fill="#ffffff">T</text>
   <text x="180" y="138" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#ffffff">SOURYA MASALA</text>
   <line x1="28" y1="157" x2="64" y2="157" stroke="#fbbf24" stroke-width="2"/>
   <text x="180" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13" font-style="italic" fill="#f5ebe0">Superior Spices. Superior Taste.</text>

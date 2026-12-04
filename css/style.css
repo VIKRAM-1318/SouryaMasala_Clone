@@ -104,13 +104,21 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 6px 18px rgba(139, 30, 30, 0.32);
 }
 .brand-mark-title::after {
-  content: "\00AE";
+  content: "T";
   position: absolute;
-  top: -6px;
-  right: -13px;
+  top: -7px;
+  right: -11px;
+  width: 18px;
+  height: 18px;
+  border: 1.8px solid currentColor;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1;
   color: var(--chilli);
 }
 .brand-mark-sub {
@@ -475,7 +483,8 @@ section[id] { scroll-margin-top: 104px; }
 }
 .product-card h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 6px; color: #ffffff; }
 .product-card p { font-size: 0.87rem; color: #f5ebe0; flex: 1; margin-bottom: 16px; }
-.product-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(251, 191, 36, 0.28); padding-top: 14px; }
+.product-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; border-top: 1px solid rgba(251, 191, 36, 0.28); padding-top: 14px; }
+.product-foot .btn { width: 100%; min-height: 38px; padding: 8px 10px; justify-content: center; text-align: center; white-space: nowrap; }
 .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
 
 /* Customer Reviews & Partnerships (Slow Horizontal Marquee + Edge Buttons) */
@@ -1431,7 +1440,7 @@ section[id] { scroll-margin-top: 104px; }
   .sprite-hidden-xs { display: none; }
   .header-inner { gap: 8px; }
   .brand-mark-title { padding: 6px 16px; font-size: 1.15rem; }
-  .product-foot .btn { flex: 1 1 auto; }
+  .product-foot .btn { font-size: 0.74rem; padding: 8px 6px; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   .anime-mascot { display: none; }
